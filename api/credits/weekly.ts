@@ -1,7 +1,7 @@
-﻿import type { IncomingMessage, ServerResponse } from "node:http";
+import type { IncomingMessage, ServerResponse } from "node:http";
 import { FieldValue } from "firebase-admin/firestore";
-import { adminDb } from "../_lib/firebaseAdmin";
-import { verifyUser } from "../_lib/auth";
+import { adminDb } from "../_lib/firebaseAdmin.js";
+import { verifyUser } from "../_lib/auth.js";
 
 type ApiRequest = IncomingMessage & {
   method?: string;
