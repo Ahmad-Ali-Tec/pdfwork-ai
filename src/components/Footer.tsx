@@ -1,3 +1,4 @@
+
 import type { PageRoute, ToolId } from '../types/pdf';
 
 interface FooterProps {
@@ -37,137 +38,77 @@ export function Footer({ onNavigatePage, onSelectTool }: FooterProps) {
             </h4>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToTool('merge')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <button type="button" onClick={() => goToTool('merge')} className="hover:text-white transition-colors cursor-pointer text-left">
                   Merge PDF
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToTool('split')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <button type="button" onClick={() => goToTool('split')} className="hover:text-white transition-colors cursor-pointer text-left">
                   Split PDF
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToTool('rotate')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <button type="button" onClick={() => goToTool('rotate')} className="hover:text-white transition-colors cursor-pointer text-left">
                   Rotate PDF
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToTool('delete-pages')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <button type="button" onClick={() => goToTool('delete-pages')} className="hover:text-white transition-colors cursor-pointer text-left">
                   Delete Pages
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToTool('extract-pages')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <button type="button" onClick={() => goToTool('extract-pages')} className="hover:text-white transition-colors cursor-pointer text-left">
                   Extract Pages
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToTool('organize-pages')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <button type="button" onClick={() => goToTool('organize-pages')} className="hover:text-white transition-colors cursor-pointer text-left">
                   Organize PDF
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToTool('pdf-to-jpg')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <button type="button" onClick={() => goToTool('pdf-to-jpg')} className="hover:text-white transition-colors cursor-pointer text-left">
                   PDF to JPG
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToTool('jpg-to-pdf')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <button type="button" onClick={() => goToTool('jpg-to-pdf')} className="hover:text-white transition-colors cursor-pointer text-left">
                   JPG to PDF
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToTool('watermark')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <button type="button" onClick={() => goToTool('watermark')} className="hover:text-white transition-colors cursor-pointer text-left">
                   Watermark
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToTool('page-numbers')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <button type="button" onClick={() => goToTool('page-numbers')} className="hover:text-white transition-colors cursor-pointer text-left">
                   Page Numbers
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToTool('compress')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <button type="button" onClick={() => goToTool('compress')} className="hover:text-white transition-colors cursor-pointer text-left">
                   Compress PDF
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToTool('sign')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <button type="button" onClick={() => goToTool('sign')} className="hover:text-white transition-colors cursor-pointer text-left">
                   Sign PDF
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToTool('ocr')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <button type="button" onClick={() => goToTool('ocr')} className="hover:text-white transition-colors cursor-pointer text-left">
                   OCR PDF
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToTool('protect')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <button type="button" onClick={() => goToTool('protect')} className="hover:text-white transition-colors cursor-pointer text-left">
                   Protect PDF
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToTool('pdf-to-word')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <button type="button" onClick={() => goToTool('pdf-to-word')} className="hover:text-white transition-colors cursor-pointer text-left">
                   PDF to Word
                 </button>
               </li>
@@ -180,29 +121,17 @@ export function Footer({ onNavigatePage, onSelectTool }: FooterProps) {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToPage('home')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
+                <button type="button" onClick={() => goToPage('home')} className="hover:text-white transition-colors cursor-pointer">
                   Workspace Home
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToPage('about')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
+                <button type="button" onClick={() => goToPage('about')} className="hover:text-white transition-colors cursor-pointer">
                   About PDFWork AI
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToPage('privacy')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
+                <button type="button" onClick={() => goToPage('privacy')} className="hover:text-white transition-colors cursor-pointer">
                   Privacy Policy
                 </button>
               </li>
@@ -211,10 +140,16 @@ export function Footer({ onNavigatePage, onSelectTool }: FooterProps) {
         </div>
 
         <div className="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} PDFWork AI. All rights reserved.</p>
-          <p>Client-side processing · Zero server document storage</p>
+          <div className="text-center sm:text-left space-y-1">
+            <p>&copy; {new Date().getFullYear()} PDFWork AI. All rights reserved.</p>
+            <p className="text-slate-400">
+              Built with pride by <span className="font-semibold text-white">Eng. Ahmad Ali</span>
+            </p>
+          </div>
+          <p>Client-side processing &middot; Zero server document storage</p>
         </div>
       </div>
     </footer>
   );
 }
+

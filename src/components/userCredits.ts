@@ -1,7 +1,7 @@
-import { auth } from "../firebase";
+﻿import { auth } from "../firebase";
 
 // Set VITE_API_URL in .env.local (dev) or your hosting settings (production).
-const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://127.0.0.1:8788";
+const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? "";
 
 export interface UserProfile {
   uid: string;
@@ -94,3 +94,4 @@ export async function createUserProfile(
 ): Promise<void> {
   await fetchProfile();
 }
+

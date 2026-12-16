@@ -12,3 +12,8 @@ phase1-backup/
 *.bak
 
 *.bak-*
+
+# Firebase private keys - never upload
+*service-account*.json
+*firebase-admin*.json
+
