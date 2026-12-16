@@ -1,0 +1,6 @@
+{
+  "name": "PDFWork AI",
+  "description": "Smart Documents. Smarter Work. All-in-one browser-based PDF tools to merge, split, and rotate PDF files locally without uploading to a server.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
