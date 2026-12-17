@@ -1,3 +1,4 @@
+
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import type { PageRoute } from '../types/pdf';
 
@@ -18,62 +19,211 @@ export function PrivacyPage({ onNavigatePage }: PrivacyPageProps) {
           <span>Back to Workspace</span>
         </button>
 
-        <article className="rounded-2xl bg-white text-slate-900 p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+        <article className="rounded-2xl bg-white text-slate-900 p-6 sm:p-10 shadow-sm border border-slate-200 space-y-8">
           <div className="border-b border-slate-200 pb-6">
             <div className="flex items-center gap-2 text-sm font-medium text-blue-600">
               <ShieldCheck className="w-4 h-4" aria-hidden="true" />
               <span>Privacy Policy</span>
             </div>
             <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-              Your Files Stay on Your Device
+              Privacy Policy
             </h1>
             <p className="mt-2 text-xs text-slate-500">
               Last updated: December 2026
+            </p>
+            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              This Privacy Policy explains how PDFWork AI collects, uses,
+              stores, and protects information when you visit or use our
+              website and PDF tools.
             </p>
           </div>
 
           <section className="space-y-3">
             <h2 className="font-display text-lg font-semibold text-slate-900">
-              1. Zero Server Uploads
+              1. Information We Collect
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              PDFWork AI performs all Merge, Split, and Rotate operations locally inside your web
-              browser using client-side JavaScript. Your PDF documents are never uploaded,
-              transmitted, or stored on our servers.
+              When you register for or sign in to PDFWork AI, we use Firebase
+              Authentication to manage your account. Information associated
+              with your account may include your email address and account
+              authentication identifiers.
+            </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              We also use Firebase Firestore to store account-related
+              information, including your account email, credit balance,
+              and related credit records.
+            </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              If you contact us, we may receive the information you include
+              in your message, such as your email address and the details of
+              your question or support request.
             </p>
           </section>
 
           <section className="space-y-3">
             <h2 className="font-display text-lg font-semibold text-slate-900">
-              2. No Accounts or Personal Data Collection
+              2. How We Handle PDF Files
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              You do not need to create an account, sign in, or provide an email address to use
-              PDFWork AI. We do not sell, rent, or share personal information or document contents
-              with third parties.
+              PDFWork AI provides multiple document-processing tools. File
+              handling may depend on the particular tool and how it is
+              implemented. Some operations may process documents within
+              your browser, while other operations may involve additional
+              services or processing methods.
+            </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              We do not claim that every tool processes files exclusively
+              on your device. Please avoid submitting confidential or
+              sensitive documents unless you are comfortable with the
+              processing involved in the selected tool.
             </p>
           </section>
 
           <section className="space-y-3">
             <h2 className="font-display text-lg font-semibold text-slate-900">
-              3. Temporary Browser Memory
+              3. How We Use Information
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              When you select a PDF file, it is read into temporary browser memory solely to render
-              page previews and generate your requested output file. Closing or refreshing the tab
-              or clicking Reset immediately clears those document bytes from memory.
+              We use information to provide and maintain our website,
+              authenticate users, manage accounts and credit balances,
+              respond to support requests, protect our services, and
+              troubleshoot technical problems.
+            </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              We do not sell personal information to third parties.
             </p>
           </section>
 
           <section className="space-y-3">
             <h2 className="font-display text-lg font-semibold text-slate-900">
-              4. Future Modules
+              4. Firebase and Third-Party Services
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Upcoming features marked Coming Soon (AI Document Assistant, WorkMate, and Document
-              Creator) are not yet active. Before any future feature introduces optional cloud
-              processing, this Privacy Policy will be updated with clear opt-in disclosures.
+              PDFWork AI uses services provided by Google Firebase,
+              including Firebase Authentication and Cloud Firestore.
+              These services process information as necessary to provide
+              account and data-storage functionality.
             </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Third-party service providers may process information
+              according to their own privacy policies and terms.
+              You can learn more about Google's privacy practices at:
+              {' '}
+              <a
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-700 hover:text-blue-900 underline"
+              >
+                Google Privacy Policy
+              </a>.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="font-display text-lg font-semibold text-slate-900">
+              5. Cookies and Browser Storage
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Our website and authentication services may use cookies,
+              browser storage, or similar technologies to support
+              functionality, maintain sessions, and improve security.
+              You can manage cookies through your browser settings.
+              Disabling certain storage technologies may affect some
+              website features or account functionality.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="font-display text-lg font-semibold text-slate-900">
+              6. Analytics and Advertising
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              At the time of this update, we have not identified an active
+              Google Analytics integration in the website's application
+              source code.
+            </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Google AdSense is not currently connected to PDFWork AI.
+              If advertising services are introduced in the future, this
+              policy will be updated to explain relevant advertising
+              technologies, cookies, data processing, and available
+              privacy choices.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="font-display text-lg font-semibold text-slate-900">
+              7. Data Retention and Security
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Account information is retained as needed to provide
+              account-related services and maintain associated records.
+              Retention periods may depend on operational, security,
+              and legal requirements.
+            </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              We use Firebase services and reasonable technical measures
+              to help protect account information. However, no website,
+              internet transmission, or electronic storage system can
+              be guaranteed to be completely secure.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="font-display text-lg font-semibold text-slate-900">
+              8. Your Privacy Choices
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              You may contact us to ask about personal information
+              associated with your account or to request its correction
+              or deletion, subject to applicable legal and operational
+              requirements.
+            </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Please do not email passwords, confidential documents,
+              or unnecessary sensitive personal information.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="font-display text-lg font-semibold text-slate-900">
+              9. Children's Privacy
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              PDFWork AI is not intended to knowingly collect personal
+              information from children in circumstances where parental
+              consent is required. If you believe a child has provided
+              personal information inappropriately, please contact us.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="font-display text-lg font-semibold text-slate-900">
+              10. Changes to This Policy
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              We may update this Privacy Policy when our services,
+              technology, or legal requirements change. Any updated
+              version will be published on this page with a revised
+              update date.
+            </p>
+          </section>
+
+          <section className="space-y-3 border-t border-slate-200 pt-6">
+            <h2 className="font-display text-lg font-semibold text-slate-900">
+              11. Contact Us
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              If you have questions about this Privacy Policy or how
+              your information is handled, contact us:
+            </p>
+            <a
+              href="mailto:aa.digital9898@gmail.com"
+              className="text-sm font-semibold text-blue-700 hover:text-blue-900 break-all"
+            >
+              aa.digital9898@gmail.com
+            </a>
           </section>
         </article>
       </div>
