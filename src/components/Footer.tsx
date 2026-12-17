@@ -22,13 +22,17 @@ export function Footer({ onNavigatePage, onSelectTool }: FooterProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
-            <p className="font-display text-lg font-bold text-white">PDFWork AI</p>
+            <p className="font-display text-lg font-bold text-white">
+              PDFWork AI
+            </p>
+
             <p className="mt-2 text-sm text-slate-300">
               Smart Documents. Smarter Work.
             </p>
+
             <p className="mt-3 text-sm text-slate-400 max-w-md leading-relaxed">
-              Browser-native PDF utilities engineered for speed and document privacy. Merge,
-              split, and rotate files directly on your device without server uploads.
+              Access useful online PDF tools for document editing, conversion,
+              organization, and management in one convenient workspace.
             </p>
           </div>
 
@@ -36,6 +40,7 @@ export function Footer({ onNavigatePage, onSelectTool }: FooterProps) {
             <h4 className="font-display text-sm font-semibold text-white mb-3">
               PDF Tools
             </h4>
+
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
               <li>
                 <button type="button" onClick={() => goToTool('merge')} className="hover:text-white transition-colors cursor-pointer text-left">
@@ -119,6 +124,7 @@ export function Footer({ onNavigatePage, onSelectTool }: FooterProps) {
             <h4 className="font-display text-sm font-semibold text-white mb-3">
               Company
             </h4>
+
             <ul className="space-y-2.5 text-sm">
               <li>
                 <button type="button" onClick={() => goToPage('home')} className="hover:text-white transition-colors cursor-pointer">
@@ -151,7 +157,8 @@ export function Footer({ onNavigatePage, onSelectTool }: FooterProps) {
               Built with pride by <span className="font-semibold text-white">Eng. Ahmad Ali</span>
             </p>
           </div>
-          <p>Client-side processing &middot; Zero server document storage</p>
+
+          <p>Online PDF tools for everyday document tasks</p>
         </div>
       </div>
     </footer>
