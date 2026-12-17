@@ -300,6 +300,17 @@ export function Homepage({ activeTool, onSelectTool }: HomepageProps) {
               uploads.
             </p>
           </div>
+<h1
+  className="mt-3 font-display font-bold text-white tracking-tight leading-[1.1] [text-wrap:balance]"
+  style={{ fontSize: 'clamp(2.25rem, 4.3vw, 3.65rem)' }}
+>
+  Free Online PDF Tools – Compress, Merge, Convert & Organize PDFs
+</h1>
+<p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+  Use PDFWork AI to compress, merge, split, convert, sign, protect, and organize PDF files online.
+  Enjoy free PDF tools in one simple workspace, with document processing directly in your browser.
+</p>
+
 
           {/* Large PDF Upload & Tool Workspace Surface */}
           <div
