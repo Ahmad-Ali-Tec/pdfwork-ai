@@ -1,3 +1,4 @@
+
 export type ToolId =
   | 'merge'
   | 'split'
@@ -16,7 +17,7 @@ export type ToolId =
   | 'pdf-to-word'
   | 'word-to-pdf';
 
-export type PageRoute = 'home' | 'about' | 'privacy';
+export type PageRoute = 'home' | 'about' | 'privacy' | 'contact';
 
 export interface PdfFileItem {
   id: string;

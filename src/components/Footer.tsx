@@ -135,6 +135,11 @@ export function Footer({ onNavigatePage, onSelectTool }: FooterProps) {
                   Privacy Policy
                 </button>
               </li>
+              <li>
+                <button type="button" onClick={() => goToPage('contact')} className="hover:text-white transition-colors cursor-pointer">
+                  Contact Us
+                </button>
+              </li>
             </ul>
           </div>
         </div>
@@ -152,4 +157,3 @@ export function Footer({ onNavigatePage, onSelectTool }: FooterProps) {
     </footer>
   );
 }
-

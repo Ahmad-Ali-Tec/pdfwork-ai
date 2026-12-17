@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import {
   onAuthStateChanged,
@@ -20,6 +21,7 @@ import { Header } from './components/Header';
 import { Homepage } from './components/Homepage';
 import { AboutPage } from './components/AboutPage';
 import { PrivacyPage } from './components/PrivacyPage';
+import { ContactPage } from './components/ContactPage';
 import { Footer } from './components/Footer';
 
 export default function App() {
@@ -251,6 +253,10 @@ export default function App() {
 
         {currentPage === 'privacy' && (
           <PrivacyPage onNavigatePage={setCurrentPage} />
+        )}
+
+        {currentPage === 'contact' && (
+          <ContactPage onNavigatePage={setCurrentPage} />
         )}
 
       </div>
