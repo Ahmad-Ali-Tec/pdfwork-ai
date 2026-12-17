@@ -1,3 +1,4 @@
+
 import { ArrowLeft, Cpu, Lock, Zap } from 'lucide-react';
 import type { PageRoute } from '../types/pdf';
 
@@ -23,66 +24,128 @@ export function AboutPage({ onNavigatePage }: AboutPageProps) {
             <p className="text-sm font-medium text-blue-600">
               Smart Documents. Smarter Work.
             </p>
+
             <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
               About PDFWork AI
             </h1>
+
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-              PDFWork AI is built around a straightforward principle: everyday document tools
-              should be fast, dependable, and private by default. Instead of uploading sensitive
-              contracts, invoices, or reports to remote servers, every PDF operation runs directly
-              inside your browser.
+              PDFWork AI is an online platform designed to make working
+              with PDF documents easier, faster, and more accessible.
+              Our goal is to bring essential PDF tools together in one
+              simple workspace, helping students, professionals,
+              businesses, and everyday users manage their documents
+              without complicated software.
             </p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-3">
             <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
               <Lock className="w-5 h-5 text-blue-600 mb-3" aria-hidden="true" />
+
               <h2 className="font-display font-semibold text-slate-900">
-                Local-First Security
+                Privacy Awareness
               </h2>
+
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Documents stay in your browser memory from start to finish. No accounts, no cloud
-                queues, and no remote file storage.
+                We aim to handle documents responsibly. File processing
+                methods may vary depending on the PDF tool you choose.
+                Please review our Privacy Policy before using the service
+                with sensitive documents.
               </p>
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
               <Cpu className="w-5 h-5 text-blue-600 mb-3" aria-hidden="true" />
+
               <h2 className="font-display font-semibold text-slate-900">
-                Modern PDF Engine
+                Useful PDF Tools
               </h2>
+
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Powered by PDF-lib for structural PDF manipulation and PDF.js for accurate client-side
-                page thumbnail rendering.
+                Our workspace brings together document organization,
+                conversion, compression, page management, and other
+                useful PDF utilities.
               </p>
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
               <Zap className="w-5 h-5 text-blue-600 mb-3" aria-hidden="true" />
+
               <h2 className="font-display font-semibold text-slate-900">
-                Focused Workflow
+                Simple Experience
               </h2>
+
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Merge, split, and rotate PDFs in seconds with clear controls, validation checks, and
-                instant downloads.
+                We focus on clear controls, straightforward workflows,
+                and an easy-to-use interface so users can complete
+                everyday document tasks with confidence.
               </p>
             </div>
           </div>
 
           <div className="space-y-4">
             <h2 className="font-display text-xl font-bold text-slate-900">
-              What Is Available Today &amp; What Is Next
+              Our PDF Tools
             </h2>
+
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              This initial release provides three production-ready local PDF utilities: Merge PDF
-              with drag-and-drop ordering, Split PDF with visual page selection and range parsing,
-              and Rotate PDF with live orientation previews for all or selected pages.
+              PDFWork AI provides a collection of online tools for
+              working with PDF documents, including merging, splitting,
+              rotating, compressing, organizing, converting, protecting,
+              signing, and extracting document content.
             </p>
+
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Upcoming releases will expand the workspace with the AI Document Assistant, WorkMate
-              workflow helper, and Document Creator modules once they meet the same standards for
-              reliability and user privacy.
+              We aim to make these tools accessible through one
+              convenient workspace without requiring users to install
+              desktop PDF software.
             </p>
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="font-display text-xl font-bold text-slate-900">
+              Free Access and Account Features
+            </h2>
+
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              PDFWork AI is designed to provide free access to its
+              available PDF tools. Users can create an account and
+              sign in to access account-related features. Account
+              information and credit records are managed through
+              Firebase services.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="font-display text-xl font-bold text-slate-900">
+              What's Coming Next
+            </h2>
+
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              We are working toward expanding the platform with
+              additional productivity features, including AI Document
+              Assistant, WorkMate, and Document Creator. These features
+              will be introduced as they become available.
+            </p>
+          </div>
+
+          <div className="border-t border-slate-200 pt-6 space-y-3">
+            <h2 className="font-display text-xl font-bold text-slate-900">
+              Get in Touch
+            </h2>
+
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Have a question, suggestion, or feedback? We would be
+              happy to hear from you.
+            </p>
+
+            <a
+              href="mailto:aa.digital9898@gmail.com"
+              className="text-sm font-semibold text-blue-700 hover:text-blue-900 break-all"
+            >
+              aa.digital9898@gmail.com
+            </a>
           </div>
         </section>
       </div>
