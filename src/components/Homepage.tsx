@@ -190,26 +190,43 @@ const ADVANCED_TOOLS: Array<{
   },
 ];
 
+
 const FAQ_ITEMS = [
   {
+    q: 'Is PDFWork AI free to use?',
+    a: 'Yes. PDFWork AI provides free online PDF tools. You can use the available PDF features without paying for a subscription or purchasing credits.',
+  },
+  {
+    q: 'Are there any usage limits or credit deductions?',
+    a: 'No. PDFWork AI is designed for free, unlimited use. Using the available PDF tools does not deduct credits from your displayed account balance.',
+  },
+  {
+    q: 'Which PDF tools are available on PDFWork AI?',
+    a: 'You can merge, split, rotate, delete, extract, and organize PDF pages; convert PDF to JPG and JPG to PDF; add watermarks and page numbers; compress, sign, protect, and perform OCR on PDFs; and convert PDF files to Word.',
+  },
+  {
     q: 'Are my PDF files uploaded to a server?',
-    a: 'No. Every PDF tool—including Merge, Split, Rotate, Delete, Extract, Organize, PDF to JPG, JPG to PDF, Watermark, Page Numbers, Compress, Sign, OCR, Protect, and PDF to Word—executes locally inside your browser. Your documents stay on your device.',
+    a: 'No. The available PDF tools process your documents locally inside your browser. Your documents stay on your device.',
+  },
+  {
+    q: 'How do I use the free online PDF tools?',
+    a: 'Choose a PDF tool, select or upload your document in the workspace, adjust the available settings, and process your file. You can then download the resulting document.',
   },
   {
     q: 'Does Sign PDF create a certificate-backed digital signature?',
-    a: 'No. Sign PDF embeds a crisp visual signature image (drawn or uploaded) onto your chosen PDF page. It does not apply cryptographic X.509 certificate-backed digital signatures.',
+    a: 'No. Sign PDF embeds a visual signature image, drawn or uploaded by you, onto your chosen PDF page. It does not apply cryptographic X.509 certificate-backed digital signatures.',
   },
   {
     q: 'Which languages and outputs does OCR PDF support?',
-    a: 'OCR PDF runs Tesseract.js locally in your browser. English supports text extraction plus an invisible-text searchable PDF layer; Urdu and Arabic support RTL text preview and .txt download.',
+    a: 'OCR PDF runs Tesseract.js locally in your browser. English supports text extraction and a searchable PDF layer; Urdu and Arabic support right-to-left text preview and TXT downloads.',
   },
   {
     q: 'How does Protect PDF encrypt documents, and why is Word to PDF Coming Soon?',
-    a: 'Protect PDF applies real RC4 128-bit ISO 32000 encryption locally in-browser. Word to PDF is marked Coming Soon because preserving exact Word layout, tables, and headers requires a dedicated layout engine rather than crude text extraction.',
+    a: 'Protect PDF applies RC4 128-bit ISO 32000 encryption locally in your browser. Word to PDF is marked Coming Soon because preserving exact Word layout, tables, and headers requires a dedicated layout engine.',
   },
   {
     q: 'When will AI Document Assistant, WorkMate, and Document Creator launch?',
-    a: 'Those workspace modules are marked Coming Soon while we ensure all local document utilities remain fast, transparent, and dependable.',
+    a: 'Those workspace modules are marked Coming Soon while we work to make the document utilities fast, transparent, and dependable.',
   },
 ];
 
