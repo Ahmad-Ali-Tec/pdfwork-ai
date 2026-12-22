@@ -13,7 +13,7 @@ export function PrivacyPage({ onNavigatePage }: PrivacyPageProps) {
         <button
           type="button"
           onClick={() => onNavigatePage('home')}
-          className="inline-flex items-center gap-2 text-sm font-medium text-blue-300 hover:text-white transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:text-blue-900 transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Back to Workspace</span>
@@ -43,15 +43,16 @@ export function PrivacyPage({ onNavigatePage }: PrivacyPageProps) {
               1. Information We Collect
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              When you register for or sign in to PDFWork AI, we use Firebase
-              Authentication to manage your account. Information associated
-              with your account may include your email address and account
-              authentication identifiers.
+              You can use the available PDF tools without registering or
+              signing in. If you choose to create an account or sign in, we
+              use Firebase Authentication to manage that optional account.
+              Information associated with it may include your email address
+              and account authentication identifiers.
             </p>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              We also use Firebase Firestore to store account-related
-              information, including your account email, credit balance,
-              and related credit records.
+              PDFWork AI does not operate a credit balance, weekly credit
+              claims, or per-tool credit deductions. The PDF tools do not
+              require an account.
             </p>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               If you contact us, we may receive the information you include
@@ -85,8 +86,8 @@ export function PrivacyPage({ onNavigatePage }: PrivacyPageProps) {
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               We use information to provide and maintain our website,
-              authenticate users, manage accounts and credit balances,
-              respond to support requests, protect our services, and
+              support optional account authentication, respond to support
+              requests, protect our services, and
               troubleshoot technical problems.
             </p>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -99,10 +100,9 @@ export function PrivacyPage({ onNavigatePage }: PrivacyPageProps) {
               4. Firebase and Third-Party Services
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              PDFWork AI uses services provided by Google Firebase,
-              including Firebase Authentication and Cloud Firestore.
-              These services process information as necessary to provide
-              account and data-storage functionality.
+              PDFWork AI uses Firebase Authentication only when a visitor
+              chooses to use the optional account feature. The PDF tools
+              remain available without signing in.
             </p>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               Third-party service providers may process information

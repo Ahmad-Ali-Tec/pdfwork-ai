@@ -31,3 +31,47 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    min-width: 320px;
+    overflow-x: hidden;
+    background: #f6f8fc;
+  }
+
+  button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+  }
+}
+
+.paper-icon {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.paper-icon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 13px;
+  height: 13px;
+  background: linear-gradient(135deg, transparent 49%, currentColor 50%, currentColor 54%, rgba(255,255,255,.92) 55%);
+  opacity: .22;
+  border-bottom-left-radius: 3px;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper-icon { transition: transform 160ms ease, box-shadow 160ms ease; }
+  button.group:hover .paper-icon { transform: translateY(-1px); }
+}

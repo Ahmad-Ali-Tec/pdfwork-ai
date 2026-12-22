@@ -1,234 +1,96 @@
-import { useState } from 'react';
+import { useState, Suspense, lazy } from 'react';
 import {
-  AlertCircle,
-  ArrowRight,
-  ChevronDown,
-  FileImage,
-  FileOutput,
-  FilePlus2,
-  FileSearch,
-  FileText,
-  FileType,
-  FileUp,
-  Hash,
-  Layers,
-  LayoutGrid,
-  Lock,
-  Minimize2,
-  PenTool,
-  RotateCw,
-  Scissors,
-  Sparkles,
-  Stamp,
-  Trash2,
-  Users,
+  ArrowRight, Check, ChevronDown, FileImage, FileOutput, FileSearch, FileText,
+  FileType, Files, Hash, Layers, LockKeyhole, Minimize2, PenLine, RotateCw,
+  Scissors, ShieldCheck, Stamp, Trash2, X,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import type { PdfFileItem, ToolId } from '../types/pdf';
 import { formatFileSize, validateAndLoadPdf } from '../utils/pdfEngine';
 import { DropZone } from './DropZone';
-import { MergeTool } from './MergeTool';
-import { SplitTool } from './SplitTool';
-import { RotateTool } from './RotateTool';
-import { DeletePagesTool } from './DeletePagesTool';
-import { ExtractPagesTool } from './ExtractPagesTool';
-import { OrganizePdfTool } from './OrganizePdfTool';
-import { PdfToJpgTool } from './PdfToJpgTool';
-import { JpgToPdfTool } from './JpgToPdfTool';
-import { WatermarkTool } from './WatermarkTool';
-import { PageNumbersTool } from './PageNumbersTool';
-import { CompressPdfTool } from './CompressPdfTool';
-import { SignPdfTool } from './SignPdfTool';
-import { OcrPdfTool } from './OcrPdfTool';
-import { ProtectPdfTool } from './ProtectPdfTool';
-import { PdfToWordTool } from './PdfToWordTool';
-import { WordToPdfTool } from './WordToPdfTool';
+import { ToolContent, ToolHero } from '../seo/SeoContent';
+import { toolRoute } from '../seo/routes';
+
+const MergeTool = lazy(() => import('./MergeTool').then((m) => ({ default: m.MergeTool })));
+const SplitTool = lazy(() => import('./SplitTool').then((m) => ({ default: m.SplitTool })));
+const RotateTool = lazy(() => import('./RotateTool').then((m) => ({ default: m.RotateTool })));
+const DeletePagesTool = lazy(() => import('./DeletePagesTool').then((m) => ({ default: m.DeletePagesTool })));
+const ExtractPagesTool = lazy(() => import('./ExtractPagesTool').then((m) => ({ default: m.ExtractPagesTool })));
+const OrganizePdfTool = lazy(() => import('./OrganizePdfTool').then((m) => ({ default: m.OrganizePdfTool })));
+const PdfToJpgTool = lazy(() => import('./PdfToJpgTool').then((m) => ({ default: m.PdfToJpgTool })));
+const JpgToPdfTool = lazy(() => import('./JpgToPdfTool').then((m) => ({ default: m.JpgToPdfTool })));
+const WatermarkTool = lazy(() => import('./WatermarkTool').then((m) => ({ default: m.WatermarkTool })));
+const PageNumbersTool = lazy(() => import('./PageNumbersTool').then((m) => ({ default: m.PageNumbersTool })));
+const CompressPdfTool = lazy(() => import('./CompressPdfTool').then((m) => ({ default: m.CompressPdfTool })));
+const SignPdfTool = lazy(() => import('./SignPdfTool').then((m) => ({ default: m.SignPdfTool })));
+const OcrPdfTool = lazy(() => import('./OcrPdfTool').then((m) => ({ default: m.OcrPdfTool })));
+const ProtectPdfTool = lazy(() => import('./ProtectPdfTool').then((m) => ({ default: m.ProtectPdfTool })));
+const PdfToWordTool = lazy(() => import('./PdfToWordTool').then((m) => ({ default: m.PdfToWordTool })));
+const WordToPdfTool = lazy(() => import('./WordToPdfTool').then((m) => ({ default: m.WordToPdfTool })));
 
 interface HomepageProps {
   activeTool: ToolId | null;
   onSelectTool: (tool: ToolId | null) => void;
 }
 
-const TOOL_TABS: Array<{ id: ToolId; label: string; icon: typeof Layers }> = [
-  { id: 'merge', label: 'Merge PDF', icon: Layers },
-  { id: 'split', label: 'Split PDF', icon: Scissors },
-  { id: 'rotate', label: 'Rotate PDF', icon: RotateCw },
-  { id: 'delete-pages', label: 'Delete Pages', icon: Trash2 },
-  { id: 'extract-pages', label: 'Extract Pages', icon: FileOutput },
-  { id: 'organize-pages', label: 'Organize PDF', icon: LayoutGrid },
-  { id: 'pdf-to-jpg', label: 'PDF to JPG', icon: FileImage },
-  { id: 'jpg-to-pdf', label: 'JPG to PDF', icon: FileUp },
-  { id: 'watermark', label: 'Watermark', icon: Stamp },
-  { id: 'page-numbers', label: 'Page Numbers', icon: Hash },
-  { id: 'compress', label: 'Compress PDF', icon: Minimize2 },
-  { id: 'sign', label: 'Sign PDF', icon: PenTool },
-  { id: 'ocr', label: 'OCR PDF', icon: FileSearch },
-  { id: 'protect', label: 'Protect PDF', icon: Lock },
-  { id: 'pdf-to-word', label: 'PDF to Word', icon: FileText },
-];
+type ToolCard = { id: ToolId; name: string; description: string; icon: LucideIcon; soon?: boolean };
+type ToolGroup = { name: string; description: string; accent: 'blue' | 'violet' | 'amber' | 'green'; tools: ToolCard[] };
 
-const ADDITIONAL_TOOLS: Array<{
-  id: ToolId;
-  title: string;
-  description: string;
-  cta: string;
-  icon: typeof Layers;
-}> = [
+const GROUPS: ToolGroup[] = [
   {
-    id: 'delete-pages',
-    title: 'Delete PDF Pages',
-    description:
-      'Select unwanted page thumbnails or enter page ranges to remove them and export a clean PDF.',
-    cta: 'Open Delete Pages',
-    icon: Trash2,
+    name: 'Organize', description: 'Arrange, separate and manage PDF pages.', accent: 'blue',
+    tools: [
+      { id: 'merge', name: 'Merge PDF', description: 'Combine multiple PDFs into one file.', icon: Layers },
+      { id: 'split', name: 'Split PDF', description: 'Separate a document into smaller files.', icon: Scissors },
+      { id: 'rotate', name: 'Rotate PDF', description: 'Correct page orientation in seconds.', icon: RotateCw },
+      { id: 'delete-pages', name: 'Delete Pages', description: 'Remove pages you no longer need.', icon: Trash2 },
+      { id: 'extract-pages', name: 'Extract Pages', description: 'Save selected pages as a new PDF.', icon: FileOutput },
+      { id: 'organize-pages', name: 'Organize PDF', description: 'Reorder pages with visual previews.', icon: Files },
+    ],
   },
   {
-    id: 'extract-pages',
-    title: 'Extract PDF Pages',
-    description:
-      'Pick specific page thumbnails or enter custom ranges to extract selected pages into a new file.',
-    cta: 'Open Extract Pages',
-    icon: FileOutput,
+    name: 'Convert', description: 'Move between PDF and familiar file formats.', accent: 'violet',
+    tools: [
+      { id: 'pdf-to-jpg', name: 'PDF to JPG', description: 'Turn PDF pages into clear images.', icon: FileImage },
+      { id: 'jpg-to-pdf', name: 'JPG to PDF', description: 'Combine images into one PDF.', icon: FileOutput },
+      { id: 'pdf-to-word', name: 'PDF to Word', description: 'Make selectable PDF text editable.', icon: FileText },
+      { id: 'word-to-pdf', name: 'Word to PDF', description: 'Convert Word documents to PDF.', icon: FileType, soon: true },
+    ],
   },
   {
-    id: 'organize-pages',
-    title: 'Organize PDF',
-    description:
-      'Drag and drop page thumbnails to reorder pages in any sequence, reverse order, and save.',
-    cta: 'Open Organize PDF',
-    icon: LayoutGrid,
+    name: 'Edit', description: 'Add useful details and signatures to documents.', accent: 'amber',
+    tools: [
+      { id: 'watermark', name: 'Watermark PDF', description: 'Add a custom text watermark.', icon: Stamp },
+      { id: 'page-numbers', name: 'Page Numbers', description: 'Number pages with flexible placement.', icon: Hash },
+      { id: 'sign', name: 'Sign PDF', description: 'Place a drawn or uploaded signature.', icon: PenLine },
+    ],
   },
   {
-    id: 'pdf-to-jpg',
-    title: 'PDF to JPG',
-    description:
-      'Render every PDF page as a high-quality JPG image and download individually or together as a ZIP.',
-    cta: 'Open PDF to JPG',
-    icon: FileImage,
-  },
-  {
-    id: 'jpg-to-pdf',
-    title: 'JPG to PDF',
-    description:
-      'Upload multiple JPG images, arrange their sequence, pick a page size, and create one PDF.',
-    cta: 'Open JPG to PDF',
-    icon: FileUp,
-  },
-  {
-    id: 'watermark',
-    title: 'Add Watermark',
-    description:
-      'Stamp custom text watermarks across every page with live font size, opacity, rotation, and position controls.',
-    cta: 'Open Watermark',
-    icon: Stamp,
-  },
-  {
-    id: 'page-numbers',
-    title: 'Page Numbers',
-    description:
-      'Insert formatted page numbers at any top or bottom position with a customizable starting number.',
-    cta: 'Open Page Numbers',
-    icon: Hash,
+    name: 'Optimize & Secure', description: 'Reduce file size and protect document content.', accent: 'green',
+    tools: [
+      { id: 'compress', name: 'Compress PDF', description: 'Reduce PDF size for easier sharing.', icon: Minimize2 },
+      { id: 'ocr', name: 'OCR PDF', description: 'Recognize text in scanned documents.', icon: FileSearch },
+      { id: 'protect', name: 'Protect PDF', description: 'Add a password to your PDF.', icon: LockKeyhole },
+    ],
   },
 ];
-
-const ADVANCED_TOOLS: Array<{
-  id: ToolId;
-  title: string;
-  description: string;
-  cta: string;
-  icon: typeof Layers;
-  comingSoon?: boolean;
-}> = [
-  {
-    id: 'compress',
-    title: 'Compress PDF',
-    description:
-      'Choose low, medium, or high compression to optimize embedded images and object streams with transparent file size comparisons.',
-    cta: 'Open Compress PDF',
-    icon: Minimize2,
-  },
-  {
-    id: 'sign',
-    title: 'Sign PDF',
-    description:
-      'Draw a signature on mouse or touchscreens, or upload a PNG/JPG image, reposition and resize it interactively, and export.',
-    cta: 'Open Sign PDF',
-    icon: PenTool,
-  },
-  {
-    id: 'ocr',
-    title: 'OCR PDF',
-    description:
-      'Recognize text from scanned PDF pages using Tesseract.js with English searchable PDFs plus Urdu and Arabic text extraction.',
-    cta: 'Open OCR PDF',
-    icon: FileSearch,
-  },
-  {
-    id: 'protect',
-    title: 'Protect PDF',
-    description:
-      'Apply genuine RC4 128-bit password encryption and reader permissions directly in your browser—no fake locks.',
-    cta: 'Open Protect PDF',
-    icon: Lock,
-  },
-  {
-    id: 'pdf-to-word',
-    title: 'PDF to Word',
-    description:
-      'Convert text-based PDFs into editable .docx files preserving headings, paragraphs, bold/italic styles, and page breaks.',
-    cta: 'Open PDF to Word',
-    icon: FileText,
-  },
-  {
-    id: 'word-to-pdf',
-    title: 'Word to PDF',
-    description:
-      'High-fidelity DOCX-to-PDF rendering preserving complex Word tables, margins, headers, and typography.',
-    cta: 'View Requirements',
-    icon: FileType,
-    comingSoon: true,
-  },
-];
-
 
 const FAQ_ITEMS = [
-  {
-    q: 'Is PDFWork AI free to use?',
-    a: 'Yes. PDFWork AI provides free online PDF tools. You can use the available PDF features without paying for a subscription or purchasing credits.',
-  },
-  {
-    q: 'Are there any usage limits or credit deductions?',
-    a: 'No. PDFWork AI is designed for free, unlimited use. Using the available PDF tools does not deduct credits from your displayed account balance.',
-  },
-  {
-    q: 'Which PDF tools are available on PDFWork AI?',
-    a: 'You can merge, split, rotate, delete, extract, and organize PDF pages; convert PDF to JPG and JPG to PDF; add watermarks and page numbers; compress, sign, protect, and perform OCR on PDFs; and convert PDF files to Word.',
-  },
-  {
-    q: 'Are my PDF files uploaded to a server?',
-    a: 'No. The available PDF tools process your documents locally inside your browser. Your documents stay on your device.',
-  },
-  {
-    q: 'How do I use the free online PDF tools?',
-    a: 'Choose a PDF tool, select or upload your document in the workspace, adjust the available settings, and process your file. You can then download the resulting document.',
-  },
-  {
-    q: 'Does Sign PDF create a certificate-backed digital signature?',
-    a: 'No. Sign PDF embeds a visual signature image, drawn or uploaded by you, onto your chosen PDF page. It does not apply cryptographic X.509 certificate-backed digital signatures.',
-  },
-  {
-    q: 'Which languages and outputs does OCR PDF support?',
-    a: 'OCR PDF runs Tesseract.js locally in your browser. English supports text extraction and a searchable PDF layer; Urdu and Arabic support right-to-left text preview and TXT downloads.',
-  },
-  {
-    q: 'How does Protect PDF encrypt documents, and why is Word to PDF Coming Soon?',
-    a: 'Protect PDF applies RC4 128-bit ISO 32000 encryption locally in your browser. Word to PDF is marked Coming Soon because preserving exact Word layout, tables, and headers requires a dedicated layout engine.',
-  },
-  {
-    q: 'When will AI Document Assistant, WorkMate, and Document Creator launch?',
-    a: 'Those workspace modules are marked Coming Soon while we work to make the document utilities fast, transparent, and dependable.',
-  },
+  { q: 'Is PDFWork AI free to use?', a: 'Yes. The available PDF tools are free to use. There are no credits, per-tool deductions, subscriptions or payment requirements.' },
+  { q: 'Do I need to create an account?', a: 'No. You can use the available PDF tools without registering or logging in. An account is optional.' },
+  { q: 'Are my documents uploaded to a server?', a: 'The available PDF tools process documents locally inside your browser. Your files stay on your device during processing.' },
+  { q: 'Which PDF tools are available?', a: 'You can organize, convert, edit, compress, secure and extract text from PDF documents. Word to PDF is currently marked Coming Soon.' },
+  { q: 'Can I use PDFWork AI on my phone?', a: 'Yes. The interface is designed to work on mobile, tablet and desktop screens.' },
+  { q: 'Does Sign PDF create a certificate-backed digital signature?', a: 'No. Sign PDF places a visual signature image on the page. It does not apply a cryptographic certificate-backed digital signature.' },
+  { q: 'Which languages does OCR support?', a: 'OCR PDF supports English, Urdu and Arabic. Output options differ by language.' },
 ];
+
+const accentClasses = {
+  blue: { icon: 'bg-blue-50 text-blue-700', border: 'hover:border-blue-300', dot: 'bg-blue-600', label: 'text-blue-700' },
+  violet: { icon: 'bg-violet-50 text-violet-700', border: 'hover:border-violet-300', dot: 'bg-violet-600', label: 'text-violet-700' },
+  amber: { icon: 'bg-amber-50 text-amber-700', border: 'hover:border-amber-300', dot: 'bg-amber-500', label: 'text-amber-700' },
+  green: { icon: 'bg-emerald-50 text-emerald-700', border: 'hover:border-emerald-300', dot: 'bg-emerald-600', label: 'text-emerald-700' },
+};
 
 export function Homepage({ activeTool, onSelectTool }: HomepageProps) {
   const [sharedFiles, setSharedFiles] = useState<PdfFileItem[]>([]);
@@ -239,687 +101,196 @@ export function Homepage({ activeTool, onSelectTool }: HomepageProps) {
   const handleQuickUpload = async (selectedFiles: File[]) => {
     setQuickError(null);
     setQuickLoading(true);
-
     const loaded: PdfFileItem[] = [];
     const errors: string[] = [];
-
     for (const file of selectedFiles) {
-      try {
-        const item = await validateAndLoadPdf(file);
-        loaded.push(item);
-      } catch (err) {
-        errors.push(err instanceof Error ? err.message : `Failed to read ${file.name}.`);
-      }
+      try { loaded.push(await validateAndLoadPdf(file)); }
+      catch (err) { errors.push(err instanceof Error ? err.message : `Failed to read ${file.name}.`); }
     }
-
     setQuickLoading(false);
-
-    if (errors.length > 0) {
-      setQuickError(errors.join(' '));
-    }
-
-    if (loaded.length >= 2) {
-      setSharedFiles(loaded);
-      onSelectTool('merge');
-    } else if (loaded.length === 1) {
-      setSharedFiles(loaded);
-      onSelectTool('split');
-    }
+    if (errors.length) setQuickError(errors.join(' '));
+    if (loaded.length >= 2) { setSharedFiles(loaded); onSelectTool('merge'); }
+    else if (loaded.length === 1) { setSharedFiles(loaded); onSelectTool('split'); }
   };
 
-  const handleResetWorkspace = () => {
-    setSharedFiles([]);
-    setQuickError(null);
-  };
-
-  const openToolFromCard = (tool: ToolId) => {
+  const handleResetWorkspace = () => { setSharedFiles([]); setQuickError(null); };
+  const openTool = (tool: ToolId) => {
     onSelectTool(tool);
-    document.getElementById('pdf-workspace')?.scrollIntoView({ behavior: 'smooth' });
+    window.setTimeout(() => document.getElementById('pdf-workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   };
-
-  const singleFile = sharedFiles.length > 0 ? sharedFiles[0] : null;
+  const singleFile = sharedFiles[0] ?? null;
 
   return (
-    <main>
-      {/* Hero + Large Interactive PDF Workspace */}
-      <section className="pt-12 pb-16 sm:pt-16 sm:pb-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="text-sm font-medium text-blue-300 tracking-wide">
-              Smart Documents. Smarter Work.
-            </p>
-            <h1
-              className="mt-3 font-display font-bold text-white tracking-tight leading-[1.1] [text-wrap:balance]"
-              style={{ fontSize: 'clamp(2.25rem, 4.3vw, 3.65rem)' }}
-            >
-              Your Documents. Your Tools. One Smart Workspace.
-            </h1>
-            <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
-              Merge, split, rotate, organize, convert, watermark, and number PDFs in seconds.
-              Everything runs locally inside your browser with live page previews and zero server
-              uploads.
-            </p>
+    <main className="bg-[#f6f8fc] text-slate-900">
+      {activeTool ? (
+        <section className="mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 sm:pt-12">
+          <ToolHero route={toolRoute(activeTool)} />
+          <div id="pdf-workspace" className="mt-8 scroll-mt-24 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_18px_60px_-35px_rgba(8,16,34,0.28)]">
+            {singleFile && activeTool !== 'jpg-to-pdf' && activeTool !== 'word-to-pdf' && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50 px-5 py-3 text-sm text-slate-600">
+                <span className="font-medium text-slate-800">Current document</span>
+                <span className="max-w-full truncate">{singleFile.name} · {formatFileSize(singleFile.size)}</span>
+              </div>
+            )}
+            <div className="p-4 sm:p-8">
+              <Suspense fallback={<div className="p-8 text-center text-sm text-slate-500">Loading tool…</div>}>
+                {activeTool === 'merge' && <MergeTool initialFiles={sharedFiles} onResetAll={handleResetWorkspace} />}
+                {activeTool === 'split' && <SplitTool initialFile={singleFile} onFileLoaded={(item) => setSharedFiles([item])} onResetAll={handleResetWorkspace} />}
+                {activeTool === 'rotate' && <RotateTool initialFile={singleFile} onFileLoaded={(item) => setSharedFiles([item])} onResetAll={handleResetWorkspace} />}
+                {activeTool === 'delete-pages' && <DeletePagesTool initialFile={singleFile} onFileLoaded={(item) => setSharedFiles([item])} onResetAll={handleResetWorkspace} />}
+                {activeTool === 'extract-pages' && <ExtractPagesTool initialFile={singleFile} onFileLoaded={(item) => setSharedFiles([item])} onResetAll={handleResetWorkspace} />}
+                {activeTool === 'organize-pages' && <OrganizePdfTool initialFile={singleFile} onFileLoaded={(item) => setSharedFiles([item])} onResetAll={handleResetWorkspace} />}
+                {activeTool === 'pdf-to-jpg' && <PdfToJpgTool initialFile={singleFile} onFileLoaded={(item) => setSharedFiles([item])} onResetAll={handleResetWorkspace} />}
+                {activeTool === 'jpg-to-pdf' && <JpgToPdfTool onResetAll={handleResetWorkspace} />}
+                {activeTool === 'watermark' && <WatermarkTool initialFile={singleFile} onFileLoaded={(item) => setSharedFiles([item])} onResetAll={handleResetWorkspace} />}
+                {activeTool === 'page-numbers' && <PageNumbersTool initialFile={singleFile} onFileLoaded={(item) => setSharedFiles([item])} onResetAll={handleResetWorkspace} />}
+                {activeTool === 'compress' && <CompressPdfTool initialFile={singleFile} onFileLoaded={(item) => setSharedFiles([item])} onResetAll={handleResetWorkspace} />}
+                {activeTool === 'sign' && <SignPdfTool initialFile={singleFile} onFileLoaded={(item) => setSharedFiles([item])} onResetAll={handleResetWorkspace} />}
+                {activeTool === 'ocr' && <OcrPdfTool initialFile={singleFile} onFileLoaded={(item) => setSharedFiles([item])} onResetAll={handleResetWorkspace} />}
+                {activeTool === 'protect' && <ProtectPdfTool initialFile={singleFile} onFileLoaded={(item) => setSharedFiles([item])} onResetAll={handleResetWorkspace} />}
+                {activeTool === 'pdf-to-word' && <PdfToWordTool initialFile={singleFile} onFileLoaded={(item) => setSharedFiles([item])} onResetAll={handleResetWorkspace} />}
+                {activeTool === 'word-to-pdf' && <WordToPdfTool onSelectTool={onSelectTool} />}
+              </Suspense>
+            </div>
           </div>
-<h1
-  className="mt-3 font-display font-bold text-white tracking-tight leading-[1.1] [text-wrap:balance]"
-  style={{ fontSize: 'clamp(2.25rem, 4.3vw, 3.65rem)' }}
->
-  Free Online PDF Tools – Compress, Merge, Convert & Organize PDFs
-</h1>
-<p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
-  Use PDFWork AI to compress, merge, split, convert, sign, protect, and organize PDF files online.
-  Enjoy free PDF tools in one simple workspace, with document processing directly in your browser.
-</p>
-
-
-          {/* Large PDF Upload & Tool Workspace Surface */}
-          <div
-            id="pdf-workspace"
-            className="mt-10 rounded-2xl bg-white text-slate-900 border border-slate-200 shadow-xl overflow-hidden scroll-mt-24"
-          >
-            {/* Workspace Tool Tabs */}
-            <div className="border-b border-slate-200 bg-slate-50/80 px-4 sm:px-6 py-3 space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div
-                  role="tablist"
-                  aria-label="PDF Tools"
-                  className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 bg-slate-200/70 p-1 rounded-xl w-full sm:w-auto"
-                >
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={activeTool === null}
-                    onClick={() => onSelectTool(null)}
-                    className={`rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      activeTool === null
-                        ? 'bg-white text-slate-900 shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    Quick Upload
-                  </button>
-
-                  {TOOL_TABS.map((tab) => {
-                    const Icon = tab.icon;
-                    const isActive = activeTool === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => onSelectTool(tab.id)}
-                        className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                          isActive
-                            ? 'bg-white text-blue-700 shadow-sm'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                      >
-                        <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>{tab.label}</span>
-                      </button>
-                    );
-                  })}
+          <div className="mt-8"><ToolContent route={toolRoute(activeTool)} /></div>
+        </section>
+      ) : (
+        <>
+          <section className="relative overflow-hidden bg-[#081022] px-4 pb-16 pt-14 text-white sm:px-6 sm:pb-20 sm:pt-20">
+            <div className="pointer-events-none absolute inset-0 opacity-40" aria-hidden="true">
+              <div className="absolute -right-28 -top-36 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl" />
+              <div className="absolute -bottom-48 left-1/4 h-96 w-96 rounded-full bg-indigo-500/10 blur-3xl" />
+            </div>
+            <div className="relative mx-auto max-w-5xl">
+              <div className="mx-auto max-w-3xl text-center">
+                <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/25 bg-blue-400/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-blue-200">
+                  <span className="h-1.5 w-1.5 rounded-full bg-blue-400" /> SIMPLE PDF TOOLS. NO FRICTION.
                 </div>
+                <h1 className="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+                  Your PDFs, <span className="text-blue-400">in order.</span>
+                </h1>
+                <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
+                  The essential tools to organize, convert and refine documents. Choose a tool or add a file to get started.
+                </p>
+              </div>
 
-                {singleFile &&
-                  activeTool !== null &&
-                  activeTool !== 'jpg-to-pdf' &&
-                  activeTool !== 'word-to-pdf' && (
-                    <p className="text-xs text-slate-500 tabular-nums hidden lg:block">
-                      Loaded: {singleFile.name} · {formatFileSize(singleFile.size)}
-                    </p>
-                  )}
+              <div className="mx-auto mt-10 max-w-3xl rounded-[28px] border border-white/10 bg-white p-3 shadow-[0_30px_90px_-35px_rgba(37,99,235,0.5)] sm:mt-12 sm:p-5">
+                {quickError && (
+                  <div role="alert" className="mb-3 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+                    <X className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span className="flex-1">{quickError}</span>
+                    <button type="button" onClick={() => setQuickError(null)} className="min-h-11 px-2 font-semibold underline">Dismiss</button>
+                  </div>
+                )}
+                <DropZone multiple isLoading={quickLoading} title="Drop your files here" subtitle="Add one PDF to start working, or several PDFs to combine them." buttonLabel="Choose PDF files" onFilesSelected={handleQuickUpload} />
+                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 px-2 pb-2 pt-4 text-xs font-medium text-slate-500">
+                  <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-emerald-600" /> Processed in your browser</span>
+                  <span className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-emerald-600" /> Free to use</span>
+                  <span className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-emerald-600" /> No account required</span>
+                </div>
               </div>
             </div>
+          </section>
 
-            <div className="p-5 sm:p-8">
-              {activeTool === null && (
-                <div className="space-y-5">
-                  {quickError && (
-                    <div
-                      role="alert"
-                      className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900"
-                    >
-                      <AlertCircle
-                        className="w-5 h-5 text-red-600 shrink-0 mt-0.5"
-                        aria-hidden="true"
-                      />
-                      <div className="flex-1">
-                        <p className="font-semibold">File validation failed</p>
-                        <p className="mt-0.5 text-red-800">{quickError}</p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setQuickError(null)}
-                        className="text-xs font-medium text-red-700 hover:text-red-900 underline whitespace-nowrap shrink-0 cursor-pointer"
-                      >
-                        Dismiss
-                      </button>
-                    </div>
-                  )}
-
-                  <DropZone
-                    multiple
-                    isLoading={quickLoading}
-                    title="Drop your PDF files here to begin"
-                    subtitle="Upload multiple PDFs to launch Merge PDF automatically, or drop a single PDF to split, organize, convert, watermark, or number pages."
-                    buttonLabel="Select PDF File(s)"
-                    onFilesSelected={handleQuickUpload}
-                  />
-                </div>
-              )}
-
-              {activeTool === 'merge' && (
-                <MergeTool
-                  initialFiles={sharedFiles}
-                  onResetAll={handleResetWorkspace}
-                />
-              )}
-
-              {activeTool === 'split' && (
-                <SplitTool
-                  initialFile={singleFile}
-                  onFileLoaded={(item) => setSharedFiles([item])}
-                  onResetAll={handleResetWorkspace}
-                />
-              )}
-
-              {activeTool === 'rotate' && (
-                <RotateTool
-                  initialFile={singleFile}
-                  onFileLoaded={(item) => setSharedFiles([item])}
-                  onResetAll={handleResetWorkspace}
-                />
-              )}
-
-              {activeTool === 'delete-pages' && (
-                <DeletePagesTool
-                  initialFile={singleFile}
-                  onFileLoaded={(item) => setSharedFiles([item])}
-                  onResetAll={handleResetWorkspace}
-                />
-              )}
-
-              {activeTool === 'extract-pages' && (
-                <ExtractPagesTool
-                  initialFile={singleFile}
-                  onFileLoaded={(item) => setSharedFiles([item])}
-                  onResetAll={handleResetWorkspace}
-                />
-              )}
-
-              {activeTool === 'organize-pages' && (
-                <OrganizePdfTool
-                  initialFile={singleFile}
-                  onFileLoaded={(item) => setSharedFiles([item])}
-                  onResetAll={handleResetWorkspace}
-                />
-              )}
-
-              {activeTool === 'pdf-to-jpg' && (
-                <PdfToJpgTool
-                  initialFile={singleFile}
-                  onFileLoaded={(item) => setSharedFiles([item])}
-                  onResetAll={handleResetWorkspace}
-                />
-              )}
-
-              {activeTool === 'jpg-to-pdf' && (
-                <JpgToPdfTool onResetAll={handleResetWorkspace} />
-              )}
-
-              {activeTool === 'watermark' && (
-                <WatermarkTool
-                  initialFile={singleFile}
-                  onFileLoaded={(item) => setSharedFiles([item])}
-                  onResetAll={handleResetWorkspace}
-                />
-              )}
-
-              {activeTool === 'page-numbers' && (
-                <PageNumbersTool
-                  initialFile={singleFile}
-                  onFileLoaded={(item) => setSharedFiles([item])}
-                  onResetAll={handleResetWorkspace}
-                />
-              )}
-
-              {activeTool === 'compress' && (
-                <CompressPdfTool
-                  initialFile={singleFile}
-                  onFileLoaded={(item) => setSharedFiles([item])}
-                  onResetAll={handleResetWorkspace}
-                />
-              )}
-
-              {activeTool === 'sign' && (
-                <SignPdfTool
-                  initialFile={singleFile}
-                  onFileLoaded={(item) => setSharedFiles([item])}
-                  onResetAll={handleResetWorkspace}
-                />
-              )}
-
-              {activeTool === 'ocr' && (
-                <OcrPdfTool
-                  initialFile={singleFile}
-                  onFileLoaded={(item) => setSharedFiles([item])}
-                  onResetAll={handleResetWorkspace}
-                />
-              )}
-
-              {activeTool === 'protect' && (
-                <ProtectPdfTool
-                  initialFile={singleFile}
-                  onFileLoaded={(item) => setSharedFiles([item])}
-                  onResetAll={handleResetWorkspace}
-                />
-              )}
-
-              {activeTool === 'pdf-to-word' && (
-                <PdfToWordTool
-                  initialFile={singleFile}
-                  onFileLoaded={(item) => setSharedFiles([item])}
-                  onResetAll={handleResetWorkspace}
-                />
-              )}
-
-              {activeTool === 'word-to-pdf' && (
-                <WordToPdfTool onSelectTool={onSelectTool} />
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Popular PDF Tools + Expanded Toolkit */}
-      <section
-        id="popular-tools"
-        className="py-16 sm:py-20 bg-[#0D1730] border-t border-slate-800/80 scroll-mt-16"
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
-          <div>
-            <div className="max-w-2xl">
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                Popular PDF Tools
-              </h2>
-              <p className="mt-3 text-base text-slate-300 leading-relaxed">
-                Every core operation executes directly in your browser with instant visual previews
-                and validated outputs.
-              </p>
+          <section id="popular-tools" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20">
+            <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">The toolkit</p>
+                <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#081022] sm:text-4xl">Find the right tool</h2>
+                <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">Sixteen focused tools, grouped around the work you need to get done.</p>
+              </div>
+              <span className="text-sm font-medium text-slate-500">15 available · 1 coming soon</span>
             </div>
 
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              <article className="rounded-2xl bg-white text-slate-900 border border-slate-200 p-6 flex flex-col justify-between">
-                <div>
-                  <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                    <Layers className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-5 font-display text-xl font-bold text-slate-900">
-                    Merge PDF
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                    Combine two or more PDF documents into a single file. Reorder documents via drag
-                    or arrow controls before merging.
-                  </p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() => openToolFromCard('merge')}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 cursor-pointer"
-                  >
-                    <span>Open Merge PDF</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                </div>
-              </article>
-
-              <article className="rounded-2xl bg-white text-slate-900 border border-slate-200 p-6 flex flex-col justify-between">
-                <div>
-                  <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                    <Scissors className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-5 font-display text-xl font-bold text-slate-900">
-                    Split PDF
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                    Inspect total page count, enter custom page ranges like 1-3, 5, or click page
-                    thumbnails to extract a clean PDF.
-                  </p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() => openToolFromCard('split')}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 cursor-pointer"
-                  >
-                    <span>Open Split PDF</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                </div>
-              </article>
-
-              <article className="rounded-2xl bg-white text-slate-900 border border-slate-200 p-6 flex flex-col justify-between">
-                <div>
-                  <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                    <RotateCw className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-5 font-display text-xl font-bold text-slate-900">
-                    Rotate PDF
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                    Fix sideways scans by rotating all pages or specific pages by 90°, 180°, or 270°
-                    with real-time orientation previews.
-                  </p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() => openToolFromCard('rotate')}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 cursor-pointer"
-                  >
-                    <span>Open Rotate PDF</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div className="pt-8 border-t border-slate-800/80">
-            <div className="max-w-2xl">
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">
-                More Document &amp; Image Tools
-              </h3>
-              <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
-                Manage pages, convert between PDF and JPG, stamp text watermarks, and insert page
-                numbers locally in your browser.
-              </p>
-            </div>
-
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {ADDITIONAL_TOOLS.map((tool) => {
-                const Icon = tool.icon;
+            <div className="space-y-12">
+              {GROUPS.map((group) => {
+                const colors = accentClasses[group.accent];
                 return (
-                  <article
-                    key={tool.id}
-                    className="rounded-2xl bg-white text-slate-900 border border-slate-200 p-6 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                        <Icon className="w-5 h-5" aria-hidden="true" />
+                  <section key={group.name} aria-labelledby={`group-${group.accent}`}>
+                    <div className="mb-5 flex items-center gap-3">
+                      <span className={`h-2.5 w-2.5 rounded-full ${colors.dot}`} />
+                      <div>
+                        <h3 id={`group-${group.accent}`} className="font-display text-xl font-bold text-[#081022]">{group.name}</h3>
+                        <p className="mt-0.5 text-sm text-slate-500">{group.description}</p>
                       </div>
-                      <h4 className="mt-4 font-display text-lg font-bold text-slate-900">
-                        {tool.title}
-                      </h4>
-                      <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                        {tool.description}
-                      </p>
                     </div>
-                    <div className="mt-5 pt-4 border-t border-slate-100">
-                      <button
-                        type="button"
-                        onClick={() => openToolFromCard(tool.id)}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 cursor-pointer"
-                      >
-                        <span>{tool.cta}</span>
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </button>
+                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                      {group.tools.map((tool) => {
+                        const Icon = tool.icon;
+                        return (
+                          <button key={tool.id} type="button" onClick={() => openTool(tool.id)} disabled={tool.soon}
+                            className={`group relative flex min-h-[132px] items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-[0_2px_10px_rgba(15,23,42,0.025)] transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${colors.border} ${tool.soon ? 'cursor-not-allowed opacity-80' : 'cursor-pointer'}`}>
+                            <span className={`paper-icon relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${colors.icon}`}>
+                              <Icon className="h-5 w-5" strokeWidth={1.9} />
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="flex flex-wrap items-center gap-2 font-display text-[15px] font-bold text-slate-900">{tool.name}
+                                {tool.soon && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-500">Coming Soon</span>}
+                              </span>
+                              <span className="mt-1.5 block text-sm leading-5 text-slate-500">{tool.description}</span>
+                              {!tool.soon && <span className={`mt-3 inline-flex items-center gap-1 text-xs font-bold ${colors.label}`}>Open tool <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" /></span>}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
-                  </article>
+                  </section>
                 );
               })}
             </div>
-          </div>
+          </section>
 
-          <div className="pt-8 border-t border-slate-800/80">
-            <div className="max-w-2xl">
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Advanced PDF &amp; Office Tools
-              </h3>
-              <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
-                Compress files, sign documents, extract scanned text with OCR, encrypt PDFs with
-                passwords, and convert text-based PDFs to Word.
-              </p>
-            </div>
-
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {ADVANCED_TOOLS.map((tool) => {
-                const Icon = tool.icon;
-                return (
-                  <article
-                    key={tool.id}
-                    className={`rounded-2xl p-6 flex flex-col justify-between border ${
-                      tool.comingSoon
-                        ? 'bg-[#0F1B36] text-white border-slate-800'
-                        : 'bg-white text-slate-900 border-slate-200'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <div
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                            tool.comingSoon
-                              ? 'bg-slate-800 text-blue-300'
-                              : 'bg-blue-50 text-blue-600'
-                          }`}
-                        >
-                          <Icon className="w-5 h-5" aria-hidden="true" />
-                        </div>
-                        {tool.comingSoon && (
-                          <span className="text-xs font-medium text-blue-300">
-                            Coming Soon
-                          </span>
-                        )}
-                      </div>
-                      <h4
-                        className={`mt-4 font-display text-lg font-bold ${
-                          tool.comingSoon ? 'text-white' : 'text-slate-900'
-                        }`}
-                      >
-                        {tool.title}
-                      </h4>
-                      <p
-                        className={`mt-2 text-sm leading-relaxed ${
-                          tool.comingSoon ? 'text-slate-300' : 'text-slate-600'
-                        }`}
-                      >
-                        {tool.description}
-                      </p>
-                    </div>
-                    <div
-                      className={`mt-5 pt-4 border-t ${
-                        tool.comingSoon ? 'border-slate-800' : 'border-slate-100'
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => openToolFromCard(tool.id)}
-                        className={`inline-flex items-center gap-2 text-sm font-semibold cursor-pointer ${
-                          tool.comingSoon
-                            ? 'text-blue-300 hover:text-blue-200'
-                            : 'text-blue-600 hover:text-blue-700'
-                        }`}
-                      >
-                        <span>{tool.cta}</span>
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Upcoming Smart Modules: AI Document Assistant, WorkMate, Document Creator */}
-      <section className="py-16 sm:py-20 bg-[#081022] border-t border-slate-800/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              Expanding the Smart Workspace
-            </h2>
-            <p className="mt-3 text-base text-slate-300 leading-relaxed">
-              The next phase of PDFWork AI will introduce intelligent drafting, collaboration, and
-              document automation modules.
-            </p>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-3">
-            {/* Section 6: AI Document Assistant */}
-            <section
-              aria-labelledby="heading-ai-assistant"
-              className="rounded-2xl border border-slate-800 bg-[#0F1B36] p-6 sm:p-7 flex flex-col justify-between"
-            >
+          <section className="border-y border-slate-200 bg-white px-4 py-16 sm:px-6 sm:py-20">
+            <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[0.9fr_1.1fr] md:items-center">
               <div>
-                <div className="flex items-center justify-between gap-4">
-                  <Sparkles className="w-5 h-5 text-blue-400" aria-hidden="true" />
-                  <span className="text-xs font-medium text-blue-300">
-                    Coming Soon
-                  </span>
-                </div>
-                <h3
-                  id="heading-ai-assistant"
-                  className="mt-5 font-display text-xl font-bold text-white"
-                >
-                  AI Document Assistant
-                </h3>
-                <p className="mt-3 text-sm text-slate-300 leading-relaxed">
-                  Summarize lengthy contracts, extract structured key clauses, and ask grounded
-                  questions across multi-page PDFs with source page citations.
-                </p>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">Privacy comes first</p>
+                <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-[#081022]">Your documents stay on your device.</h2>
+                <p className="mt-4 max-w-lg text-base leading-7 text-slate-600">Available PDF tools process your files directly in your browser. No document upload to a processing server is needed.</p>
               </div>
-              <p className="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400">
-                Planned module · In active development
-              </p>
-            </section>
-
-            {/* Section 7: WorkMate */}
-            <section
-              aria-labelledby="heading-workmate"
-              className="rounded-2xl border border-slate-800 bg-[#0F1B36] p-6 sm:p-7 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-4">
-                  <Users className="w-5 h-5 text-blue-400" aria-hidden="true" />
-                  <span className="text-xs font-medium text-blue-300">
-                    Coming Soon
-                  </span>
+              <div className="rounded-3xl border border-emerald-100 bg-emerald-50/70 p-7 sm:p-9">
+                <div className="flex items-center gap-4">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-emerald-700 shadow-sm"><ShieldCheck className="h-7 w-7" /></div>
+                  <div><p className="font-display text-lg font-bold text-slate-900">Private by design</p><p className="mt-1 text-sm text-slate-600">Your browser handles the work locally.</p></div>
                 </div>
-                <h3
-                  id="heading-workmate"
-                  className="mt-5 font-display text-xl font-bold text-white"
-                >
-                  WorkMate
-                </h3>
-                <p className="mt-3 text-sm text-slate-300 leading-relaxed">
-                  Save repeatable PDF preparation workflows—batch renaming, page extraction rules,
-                  and team packet assembly—into reusable templates.
-                </p>
+                <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                  {['No server processing', 'No credit deductions', 'No account required', 'Download your result'].map((item) => <div key={item} className="flex items-center gap-2 text-sm font-medium text-slate-700"><Check className="h-4 w-4 text-emerald-700" />{item}</div>)}
+                </div>
               </div>
-              <p className="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400">
-                Planned module · In active development
-              </p>
-            </section>
-
-            {/* Section 8: Document Creator */}
-            <section
-              aria-labelledby="heading-document-creator"
-              className="rounded-2xl border border-slate-800 bg-[#0F1B36] p-6 sm:p-7 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-4">
-                  <FileText className="w-5 h-5 text-blue-400" aria-hidden="true" />
-                  <span className="text-xs font-medium text-blue-300">
-                    Coming Soon
-                  </span>
-                </div>
-                <h3
-                  id="heading-document-creator"
-                  className="mt-5 font-display text-xl font-bold text-white"
-                >
-                  Document Creator
-                </h3>
-                <p className="mt-3 text-sm text-slate-300 leading-relaxed">
-                  Compose clean proposals, invoices, and structured reports from scratch and export
-                  print-ready PDF documents directly from your workspace.
-                </p>
-              </div>
-              <p className="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400">
-                Planned module · In active development
-              </p>
-            </section>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section on White Surface */}
-      <section className="py-16 sm:py-20 bg-white text-slate-900 border-t border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-              Frequently Asked Questions
-            </h2>
-            <p className="mt-3 text-base text-slate-600 leading-relaxed">
-              Clear answers about local browser processing, file privacy, and supported PDF tools.
-            </p>
-          </div>
-
-          <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openFaqIndex === idx;
-              return (
-                <div key={item.q} className="py-4">
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between gap-4 py-2 text-left cursor-pointer group"
-                  >
-                    <span className="font-display text-base sm:text-lg font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
-                      {item.q}
-                    </span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-slate-500 shrink-0 transition-transform duration-150 ${
-                        isOpen ? 'rotate-180 text-blue-600' : ''
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                  {isOpen && (
-                    <p className="mt-2 pb-2 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
-                      {item.a}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6">
-            <div>
-              <h3 className="font-display text-lg font-bold text-slate-900">
-                Ready to prepare your documents?
-              </h3>
-              <p className="mt-1 text-sm text-slate-600">
-                Jump back to the workspace to merge, split, organize, convert, or watermark PDFs
-                locally.
-              </p>
             </div>
-            <button
-              type="button"
-              onClick={() => openToolFromCard('merge')}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition-colors whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer"
-            >
-              <FilePlus2 className="w-4 h-4" aria-hidden="true" />
-              <span>Start Working with PDFs</span>
-            </button>
-          </div>
-        </div>
-      </section>
+          </section>
+
+          <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+            <div className="text-center">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">A simple workflow</p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#081022] sm:text-4xl">Done in three steps</h2>
+            </div>
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {[
+                { n: '01', title: 'Choose a tool', body: 'Find the task you need from the organized tool groups.' },
+                { n: '02', title: 'Add your file', body: 'Select a document or drag it into the upload area.' },
+                { n: '03', title: 'Download the result', body: 'Apply your settings and save the finished file.' },
+              ].map((step) => <article key={step.n} className="rounded-2xl border border-slate-200 bg-white p-6"><span className="font-display text-sm font-extrabold tracking-widest text-blue-700">{step.n}</span><h3 className="mt-4 font-display text-lg font-bold text-slate-900">{step.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{step.body}</p></article>)}
+            </div>
+          </section>
+
+          <section className="border-t border-slate-200 bg-white px-4 py-16 sm:px-6 sm:py-20">
+            <div className="mx-auto max-w-4xl">
+              <div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">Need to know</p><h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#081022]">Frequently asked questions</h2><p className="mt-3 text-base text-slate-600">Straightforward answers about tools, privacy and getting started.</p></div>
+              <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+                {FAQ_ITEMS.map((item, index) => {
+                  const isOpen = openFaqIndex === index;
+                  return <div key={item.q} className="py-2"><button type="button" aria-expanded={isOpen} onClick={() => setOpenFaqIndex(isOpen ? null : index)} className="flex min-h-12 w-full items-center justify-between gap-4 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"><span className="font-display text-base font-semibold text-slate-900 sm:text-lg">{item.q}</span><ChevronDown className={`h-5 w-5 shrink-0 text-slate-500 transition-transform ${isOpen ? 'rotate-180' : ''}`} /></button>{isOpen && <p className="max-w-3xl pb-4 pr-8 text-sm leading-6 text-slate-600">{item.a}</p>}</div>;
+                })}
+              </div>
+              <div className="mt-10 flex flex-col gap-4 rounded-2xl bg-[#081022] p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
+                <div><h3 className="font-display text-xl font-bold">Ready to get started?</h3><p className="mt-1 text-sm text-slate-300">Choose a tool and finish your PDF task in a few steps.</p></div>
+                <button type="button" onClick={() => document.getElementById('popular-tools')?.scrollIntoView({ behavior: 'smooth' })} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Browse tools <ArrowRight className="h-4 w-4" /></button>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
     </main>
   );
 }

@@ -75,7 +75,7 @@ export function DropZone({
         <div
           className={`flex items-center justify-center rounded-xl transition-colors ${
             isDragging ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600'
-          } ${compact ? 'w-12 h-12 mb-4' : 'w-14 h-14 mb-5'}`}
+          } paper-icon ${compact ? 'w-12 h-12 mb-4' : 'w-14 h-14 mb-5'}`}
         >
           <FileUp className={compact ? 'w-5 h-5' : 'w-6 h-6'} aria-hidden="true" />
         </div>
