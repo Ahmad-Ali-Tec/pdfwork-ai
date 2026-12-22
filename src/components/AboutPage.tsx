@@ -13,7 +13,7 @@ export function AboutPage({ onNavigatePage }: AboutPageProps) {
         <button
           type="button"
           onClick={() => onNavigatePage('home')}
-          className="inline-flex items-center gap-2 text-sm font-medium text-blue-300 hover:text-white transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:text-blue-900 transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Back to Workspace</span>
@@ -109,11 +109,11 @@ export function AboutPage({ onNavigatePage }: AboutPageProps) {
             </h2>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              PDFWork AI is designed to provide free access to its
-              available PDF tools. Users can create an account and
-              sign in to access account-related features. Account
-              information and credit records are managed through
-              Firebase services.
+              PDFWork AI provides free access to its available PDF
+              tools without requiring an account. Creating an account
+              or signing in is optional and is provided only for
+              account-related convenience. PDF processing does not
+              require credits, subscriptions, or payments.
             </p>
           </div>
 

@@ -13,7 +13,7 @@ export function ContactPage({ onNavigatePage }: ContactPageProps) {
         <button
           type="button"
           onClick={() => onNavigatePage('home')}
-          className="inline-flex items-center gap-2 text-sm font-medium text-blue-300 hover:text-white transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:text-blue-900 transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Back to Workspace</span>

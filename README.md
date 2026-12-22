@@ -2,7 +2,7 @@
 
 **Smart Documents. Smarter Work.**
 
-PDFWork AI is a browser-native PDF tools platform built with React, TypeScript, Tailwind CSS, `pdf-lib`, and `pdfjs-dist` (PDF.js). All document operations run locally in your browser with zero server uploads and no account required.
+PDFWork AI is a browser-native PDF tools platform built with React, TypeScript, Tailwind CSS, `pdf-lib`, and `pdfjs-dist` (PDF.js). The available PDF tools are free and do not require an account. PDF processing runs locally in your browser; optional Firebase login is available for account convenience.
 
 ## Available PDF Tools
 
@@ -44,7 +44,7 @@ PDFWork AI is a browser-native PDF tools platform built with React, TypeScript, 
 
 ### Prerequisites
 
-- Node.js 20+ and npm
+- Node.js 24.12+ and npm (the locked Firebase dependency tree reports this minimum Node version)
 
 ### Install Dependencies
 
@@ -70,5 +70,22 @@ npm run build
 ## Privacy & Security Architecture
 
 - PDF files are validated locally (`.pdf` extension/MIME, `%PDF-` signature check, encryption detection, and corruption checks).
-- All processing happens client-side in browser memory—files are never uploaded to a server.
+- The listed PDF operations are designed to run client-side in browser memory. Verify each tool's current implementation before making privacy claims about every workflow.
 - Includes dedicated **About** and **Privacy Policy** pages accessible from the navigation and footer.
+
+
+## Free access and optional accounts
+
+- Visitors can open and use available PDF tools without registering or logging in.
+- Firebase email/password login and registration are optional.
+- There is no credit balance, weekly credit claim, per-tool deduction, payment, or subscription flow.
+- No backend API or Cloudflare Worker is required for the browser-based PDF tools in this project.
+
+## Vercel deployment notes
+
+- The production site URL used for canonical metadata and the sitemap is `https://pdfwork-ai.vercel.app`.
+- The SEO build prerenders the defined routes and generates `dist/sitemap.xml`.
+- The `vercel.json` clean-URL setting is intended to serve the generated `.html` route files without the `.html` suffix.
+- Set the production domain to `pdfwork-ai.vercel.app` in Vercel and verify direct navigation to several `/tools/...` URLs after deployment.
+- Optional Firebase login requires the Firebase Authentication email/password provider to be enabled and `pdfwork-ai.vercel.app` to be listed under Firebase Authentication authorized domains.
+- Do not upload Firebase Admin service-account credentials or the separate Cloudflare Worker archive to this Vercel frontend project.

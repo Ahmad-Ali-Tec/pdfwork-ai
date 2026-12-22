@@ -97,7 +97,7 @@ export function Auth({ onSuccess }: AuthProps) {
         <p className="mt-2 mb-7 text-center text-slate-500">
           {isRegister
             ? "Create your free account"
-            : "Welcome back! Sign in to continue"}
+            : "Welcome back! Sign in to your optional account"}
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">

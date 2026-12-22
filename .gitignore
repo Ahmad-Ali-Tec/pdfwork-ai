@@ -17,3 +17,8 @@ phase1-backup/
 *service-account*.json
 *firebase-admin*.json
 
+dist-ssr/
+
+seo-sync-backup/
+
+public/og-image.png.png
